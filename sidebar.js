@@ -14,6 +14,7 @@ const sidebars = {
         { type: 'doc', id: 'networking', label: '4. Networking' },
         { type: 'doc', id: 'vm-yaml', label: '5. VMs with YAML' },
         { type: 'doc', id: 'oadp-backup', label: '6. Back Up Your VM with OADP' },
+        { type: 'doc', id: 'openShift-observability', label: '7. OpenShift Observability' },
       ],
     },
     {
@@ -27,6 +28,7 @@ const sidebars = {
       items: [
         { type: 'link', label: 'ROVS Overview', href: 'https://cloud.ibm.com/docs/openshift?topic=openshift-rovs-overview' },
         { type: 'link', label: 'VNI for Virtualization', href: 'https://cloud.ibm.com/docs/openshift?topic=openshift-vni-virtualization' },
+        { type: 'link', label: 'Observability', href: 'https://cloud.ibm.com/docs/openshift?topic=openshift-vni-virtualization' },
       ],
     },
   ],

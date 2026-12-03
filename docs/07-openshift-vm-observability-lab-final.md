@@ -1,4 +1,11 @@
 
+---
+id: openshift-observability
+title: OpenShift Observability
+slug: /openshift-observability
+sidebar_position: 8
+---
+
 # Lab — OpenShift Virtualization Observability with IBM Cloud Monitoring
 
 **Duration:** 45–60 minutes  | **Environment:** Red Hat OpenShift Virtualization / IBM Cloud Monitoring
@@ -421,7 +428,7 @@ Extract from a yaml file with the cloud init section :
                 - systemctl restart dragent
 ```
 
-Note: The YAML configuration below is provided as an example to illustrate how the Sysdig Agent installation can be automated using cloud-init. It is intended as a starting point and should be adapted to your environment.
+Note: The YAML configuration is provided as an example to illustrate how the Sysdig Agent installation can be automated using cloud-init. It is intended as a starting point and should be adapted to your environment.
 
 For demonstration purposes, the Sysdig Access Key is shown directly in the configuration. This is not recommended for production environments. Hardcoding credentials in YAML files can expose sensitive information, especially if these files are stored in version control systems or shared.
 
