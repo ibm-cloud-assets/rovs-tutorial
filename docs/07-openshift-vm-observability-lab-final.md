@@ -1,9 +1,5 @@
-
 ---
 id: openshift-observability
-title: OpenShift Observability
-slug: /openshift-observability
-sidebar_position: 8
 ---
 
 # Lab — OpenShift Virtualization Observability with IBM Cloud Monitoring
