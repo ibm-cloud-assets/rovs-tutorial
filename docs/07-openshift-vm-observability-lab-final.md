@@ -195,7 +195,7 @@ sudo dnf install -y curl "kernel-devel-$(uname -r)"
 
 2. In your IBM Cloud Monitoring instance, retrieve the agent installation command for the public endpoint.
 
-![Linux agent installation instructions](./images/monitoring-sysdig-agent.png)
+![Linux agent installation instructions](images/image-84.png)
 
 ```bash
 curl -sL https://ibm.biz/install-sysdig-agent | sudo bash -s -- -a yourkey -c ingest.eu-de.monitoring.cloud.ibm.com --collector_port 6443 --secure true --additional_conf 'sysdig_api_endpoint: eu-de.monitoring.cloud.ibm.com\nhost_scanner:\n  enabled: true\n  scan_on_start: true\nkspm_analyzer:\n  enabled: true'

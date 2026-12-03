@@ -21,7 +21,7 @@ The beginning section of this lab will introduce you to the basics of creating a
 
 1. When you first log in, you will be placed in the Core Platform persona.
 
-    ![](./images/vm-image1.png)
+    ![](images/image-63.png)
 
 1. Now, click on Core Platform in the upper left corner and switch to the Virtualization persona.
 
@@ -33,11 +33,11 @@ The beginning section of this lab will introduce you to the basics of creating a
 
 1. When you arrive in the Virtualization view you will be on the Overview page which provides a high-level view of all virtualization resources currently in use, lets take a moment to explore.
 
-    ![](./images/vm-image2.png)
+    ![](images/image-64.png)
 
 1. Click on the VirtualMachines item in the left side menu and you will be presented with the virtualization tree view of all VM assets.
 
-    ![](./images/vm-image3.png)
+    ![](images/image-65.png)
 
 1. Lets explore this page for a few moments: notice that this view is divided into 3 columns, the left-side management menu, the central column for organization of vm-imagebased projects, and then the virtual machine view.
 
@@ -45,22 +45,22 @@ The beginning section of this lab will introduce you to the basics of creating a
 
     ![](./images/vm-image4.png)
 
-1. The central column is the project view. In OpenShift, Projects (which are an abstraction of Kubernetes namespaces) define the boundaries within which permissions and resources are managed. By default, the slider shows only projects with existing VMs. This environment has been prepared for demonstration purposes. When you request access after receiving an invitation to the environment, two projects with the prefix `vm-<your name>-1` are created as part of the invitation process. Make sure to select one of your assigned OpenShift projects `vm-<your name>-1` when creating VMs.
+1. The central column is the project view. In OpenShift, Projects (which are an abstraction of Kubernetes namespaces) define the boundaries within which permissions and resources are managed. By default, the slider shows only projects with existing VMs. This environment has been prepared for demonstration purposes. When you request access after receiving an invitation to the environment, two projects with the prefix `fedora01-"your name"` are created as part of the invitation process. Make sure to select one of your assigned OpenShift projects `fedora01-"your name"` when creating VMs.
 
 1. Find the created projects in the project view.
 
-    ![](./images/vm-image5.png)
+    ![](images/image-66.png)
 
 1. In the virtual machine overview column, it will list All projects by default, which shows us the VM’s for every user in our shared cluster environment. You can sort by columns to make locating VM’s easier, or even arrange which columns are visible to make organization easier. This view will change when you highlight a specific project or virtual machine in the center column.
 
-    ![](./images/vm-image6.png)
+    ![](images/image-67.png)
 
-1. From the center column click on the project `vm-<your name>-1` to see the virtual machines that are currently deployed and available to your specific user account.
+1. From the center column click on the project `fedora01-"your name"` to see the virtual machines that are currently deployed and available to your specific user account.
 
     ![](./images/vm-image7.png)
 
 > While the lab guide is configured to be dynamic and show your specific user account and project names whenever possible, the images in the lab guide are static and may show a different user, please perform these tasks in reference to your own user account and associated projects.
-- The virtual machine overview column will update to only show the virtual machines in the `vm-<your name>-1` project. You should see no VMs listed.
+- The virtual machine overview column will update to only show the virtual machines in the `fedora01-"your name"` project. **If this is your first visit you should see no VMs listed**.
 
     ![](./images/vm-image8.png)
 
@@ -68,29 +68,45 @@ The beginning section of this lab will introduce you to the basics of creating a
 
 1. From the virtual machine overview column, click on the Create VirtualMachine button and select From template from the drop-down menu.
 
-    ![](./images/vm-image33.png)
+    ![](images/image-68.png)
 
 VMs can also be created from an InstanceType wizard as well as created by entering a custom YAML definition, but for this current lab scenario we are going to stick with creating VMs based on existing templates.
 
-1. You will be taken to the Catalog screen, where a number of tiles will appear showing the available pre-defined VM templates.
-Reviewing the list of available templates you’ll notice that some have a blue badge which indicates Source available. These are templates which are using automatically downloaded and stored template source disks.
-If you were deploying in your own environment where you can customize the options available, you can choose to modify the availability of these boot sources by default, and/or remove these source disks, in favor of creating custom disks for your organization’s needs.
+You will be taken to the **Creation Method** screen. Here you can choose how you want to create the virtual machine: 
 
-    ![](./images/vm-image12.png)
+- **Custom configuration** – Create a new VM by selecting an operating system and configuring the VM for your workload. 
+- **Create from Template** – Create a pre-configured VM using one of the available templates and standardized images. 
+- **Clone existing VirtualMachine** – Create a copy of an existing virtual machine. 
 
-1. Select the Fedora VM tile, and a dialog opens.
+For this exercise, select **Create from Template**. 
 
-    ![](./images/vm-image13.png)
+In the **General info** section, enter:
+- name: `Fedora01-"your name"`
+- Optionally enter a description for the VM. 
+- Verify that your Project ** VM-"your name"-1** is selected under **Location**. 
 
-1. Change the name to fedora01 and press Quick create VirtualMachine.
+    ![](images/image-69.png)
 
-    ![](./images/vm-image14.png)
+1. Click **Next** to continue to the **Template** step, where you can select the operating system template to use for the VM.
 
-1. We will return to our tree view and see information about our new VM in the virtual machine overview column. Notice also that we now see our `vm-<your name>-1` project listed in the center column as it contains a VM, and that it is highlighted within the project.
+
+1. Select the Fedora VM tile, and click **Next**
+
+![fedora vm](images/image-70.png)
+
+1. You will find the name and description already filled in. Review and click **Next**
+ 
+![fedora step 2](images/image-72.png)
+
+1. Review and **Create VirtualMachine**
+
+![Create VM](images/image-73.png)
+
+1. We will return to our tree view and see information about our new VM in the virtual machine overview column. Notice also that we now see our `fedora01-"your name"` project listed in the center column as it contains a VM, and that it is highlighted within the project.
 If we watch closely we can see the VM Status switch from Provisioning to Starting and finally Running in the virtual machine overview column when it is ready.
 During this time, the storage provider has cloned the template disk so that it can be used by the newly created virtual machine. The amount of time this takes can vary based on the storage provider being used to create the boot disk, and the current load on the system.
 
-    ![](./images/vm-image15.png)
+    ![](images/image-74.png)
 
 1. Once the virtual machine is running we can do some further exploration of the Overview page in the right side column.
 
@@ -100,11 +116,9 @@ During this time, the storage provider has cloned the template disk so that it c
 - Network: This tile gives us the IP address of the virtual machine on the software-defined network (SDN) and it’s internal hostname. If no advanced networks are defined, VMs are automatically attached to the pod network. Later in this lab we will explore advanced networking options, and how to customize connectivity for VMs.
 - Utilization: This tile gives us an overview of the resources currently in use by this virtual machine, including CPU, Memory, Storage, and Network throughput.
 
-    ![](./images/vm-image16.png)
+  1. After you are done looking at the VM details, click the Events tab to see some details of the provisioning process that just took place. If there are any issues with the creation of the VM, they will show up on this tab as well. The following events took place during creation:
 
-1. After you are done looking at the VM details, click the Events tab to see some details of the provisioning process that just took place. If there are any issues with the creation of the VM, they will show up on this tab as well. The following events took place during creation:
-
-    ![](./images/vm-image17.png)
+    ![](images/image-75.png)
 
 - A DataVolume was created. DataVolumes are used to manage the creation of a VM disk, abstracting the clone or import process onto OpenShift native storage during the virtual machine’s creation workflow.
 - The new VM instance Fedora01 has been started.
@@ -115,11 +129,9 @@ Administering and using virtual machines is more than simply creating and custom
 
 1. Click the Configuration tab, this is the entry point to obtain more information about, and modify the resources of the virtual machine.
 
-    ![](./images/vm-image18.png)
+![tabs](images/image-76.png)
 
     It includes seven subtabs:
-
-    ![](./images/vm-image19.png)
 
 - Details: This tab presents all of the physical features of the VM in a single panel. From here you can make edits to various descriptors and basic hardware configurations including modifying the cpu or memory, changing the hostname, attaching passthrough devices, and modifying the boot order.
 - Storage: This tab lists the disks attached to the system and allows you to add new disks to the system. If the guest is configured with the agent, it lists the filesystems and the utilization. Here it is possible to attach ConfigMaps, Secrets, and Service Accounts as extra disks. This is useful when passing configuration data to the application(s) running in the virtual machine.
@@ -128,24 +140,25 @@ Administering and using virtual machines is more than simply creating and custom
 - SSH: This tab allows you to configure remote access to the machine by creating an SSH service on a configured load-balancer, or by injecting public SSH keys if the feature is enabled.
 - Initial run: This tab allows us to configure cloud-init for Linux or sys-prep for Microsoft Windows, including setting the commands to be executed on the first boot, such as the injection of SSH keys, installation of applications, network configuration, and more.
 - Metadata: This tab shows current Labels and Annotations applied to the virtual machine. Modifying these values can help us tag our machines for specific purposes, or help us enable automated workflows by uniquely identifying machines.
-- You can click on each of these to explore at your leisure, but for introductory purposes, lets focus on storage and networking specifically.
-- List the disks associated with the VM by clicking on the Storage tab:
 
-    ![](./images/vm-image20.png)
+You can click on each of these to explore at your leisure, but for introductory purposes, lets focus on storage and networking specifically.
+1. List the disks associated with the VM by clicking on the Storage tab:
+
+    ![](images/image-77.png)
 
 In this environment, the default StorageClass, which defines the source and type of storage used for the disk, is called ocs-storagecluster-ceph-rbd-virtualization. This storage is the default type provided by OpenShift Data Foundation (ODF) for running virtual machines. Each storage provider has different storage classes that define the characteristics of the storage backing the VM disk.
 
-To learn more about Openshift Virtualization Storage Management run through the Storage tutorial in this github
+To learn more about Openshift Virtualization Storage Management run through the [Storage tutorial](https://ibm-cloud-assets.github.io/rovs-tutorial/docs/storage-management) in this github
 
 1. Examine the network interfaces attached to the VM by clicking on the Network subtab:
 
-    ![](./images/vm-image21.png)
+    ![](images/image-78.png)
 
 When a VM is created, an interface on the Pod Networking network of type masquerade is created by default. This connects the VM to the SDN and provides access from the VM to outside the OpenShift cluster. Other VMs, and Pods, in the cluster can access the virtual machine using this interface.
 Furthermore, a VM connected to the SDN can be accessed externally using a Route, or Service with type load balancer, or even have a Network Attachment Definition configured to allow direct access to external networks, a concept we will explore in more depth later.
 
 
-To learn more about Openshift Virtualization Networking run through the Networking tutorial in this github
+To learn more about Openshift Virtualization Networking run through the [Networking tutorial}(https://ibm-cloud-assets.github.io/rovs-tutorial/docs/networking) in this github
 
 ## Controlling Virtual Machine State
 
@@ -153,9 +166,9 @@ As a user with granted permissions to manage a Virtualization environment: you c
 
 1. Click the Overview tab to return to the summary screen.
 
-1. In the top right corner you will notice shortcut buttons for running state: stop, restart, pause, and start. As well as a dropdown menu title Actions.
+1. In the top right corner you will notice shortcut buttons for running state. Under **Control** you find stop, restart, pause, and start. As well as a dropdown menu title Actions.
 
-    ![](./images/vm-image22.png)
+    ![](images/image-79.png)
 
 - Stop: Starts a graceful shutdown of the Virtual Machine.
 - Restart: This will send a signal to the operating system to reboot the Virtual Machine. Guest integrations are needed for this to work properly.
@@ -163,21 +176,21 @@ As a user with granted permissions to manage a Virtualization environment: you c
 - Start: Starts up a stopped virtual machine. It will be greyed out if the machine is running.
 - While the shortcut buttons are handy, you can also access these options and more by clicking on the Actions menu and seeing the options available in the drop down list.
 
-    ![](./images/vm-image23.png)
+    ![](images/image-80.png)
 
 1. Press the Stop button and wait until the Virtual Machine is in state Stopped.
 
-    ![](./images/vm-image24.png)
+    ![](images/image-81.png)
 
 1. Clicking on Actions, the option Start appears, and the options Restart and Pause are greyed out.
 
-    ![](./images/vm-image25.png)
+    ![](images/image-82.png)
 
 1. Click Start, and wait for the Running status.
 
 - Using the Actions menu, or the shortcut button, press the Pause option. The Virtual Machine state will change to Paused.
 
-    ![](./images/vm-image26.png)
+    ![](images/image-83.png)
 
 1. Unpause the Virtual Machine using the Actions menu and the option Unpause, or by using the shortcut button.
 
@@ -187,17 +200,17 @@ In this section, we will migrate the VM from one OpenShift node to another witho
 
 1. To see the physical node that the virtual machine is running on, click on the Pod name virt-launcher-fedora01-uuid found under the General tile on the Overview page.
 
-    ![](./images/vm-image27.png)
+    ![](images/image-85.png)
 
-- This will bring up the Pod details page. Search for the section header called Node and see the name of the worker that the pod is running on. In this screenshot it is running on kube-d6bj7gcf09h8s24o1cng-virtroks-pool2cx-000012b5.
+- This will bring up the Pod details page. Search for the section header called Node and see the name of the worker that the pod is running on. In this screenshot it is running on kube-d8ufsksf04cd0s5gpp90-sharedrovs-default-00000693.
 
-    ![](./images/vm-image28.png)
+    ![](images/image-86.png)
 
 1. Click the back button in your browser to return to the Overview page.
 
 - Using the Actions menu, select the option for Migration → Compute.
 
-    ![](./images/vm-image29.png)
+    ![](images/image-87.png)
 
 1. Select “Automatically select the node” and select “Migrate Virtualmachine”
 
@@ -205,12 +218,9 @@ In this section, we will migrate the VM from one OpenShift node to another witho
 
 - After a few seconds, the VM will change the status to Migrating, and you can follow it’s progress.
 - When the migration is complete the VM will return to the Running status, but it will be living on a new node. Let’s click on our virt-launcher-fedora01-9jn2r pod name to verify.
-
-    ![](./images/vm-image31.png)
-
 - We can now see that the virtual machine is living on a new node, in the image kube-d6bj7gcf09h8s24o1cng-virtroks-pool2cx-000013e7, and that the pod itself now resides in a new pod with a new unique ID as the live migration process transfers the VM instance to a new pod on a new worker node nondisruptively.
 
-    ![](./images/vm-image32.png)
+    ![](images/image-85.png)
 
 ## Summary
 
