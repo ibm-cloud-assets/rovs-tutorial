@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkrovs_tutorial=self.webpackChunkrovs_tutorial||[]).push([["7315"],{86366(e,r,t){t.d(r,{createArchitectureServices:()=>s.S});var s=t(38980);t(47342)}}]);

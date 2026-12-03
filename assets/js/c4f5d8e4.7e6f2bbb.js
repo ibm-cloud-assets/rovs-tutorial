@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkrovs_tutorial=self.webpackChunkrovs_tutorial||[]).push([["4823"],{37176(r,t,s){s.r(t),s.d(t,{default:()=>e});var u=s(74848);s(96540);var o=s(56347),a=s(66497);function e(){return(0,u.jsx)(o.rd,{to:(0,a.Ay)("/docs/intro")})}}}]);
