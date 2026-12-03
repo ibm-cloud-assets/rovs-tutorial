@@ -14,7 +14,7 @@ const sidebars = {
         { type: 'doc', id: 'networking', label: '4. Networking' },
         { type: 'doc', id: 'vm-yaml', label: '5. VMs with YAML' },
         { type: 'doc', id: 'oadp-backup', label: '6. Back Up Your VM with OADP' },
-        { type: 'doc', id: 'openShift-observability', label: '7. OpenShift Observability' },
+        { type: 'doc', id: 'openshift-observability', label: '7. OpenShift Observability' },
       ],
     },
     {
