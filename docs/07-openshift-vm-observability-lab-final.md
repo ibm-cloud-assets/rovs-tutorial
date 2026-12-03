@@ -17,35 +17,33 @@ id: openshift-observability
 
 ```mermaid
 flowchart TD
-  M[Existing IBM Cloud Monitoring instance]
-
-  subgraph O[OpenShift cluster]
-    direction TB
-
-    subgraph ROW[" "]
-      direction LR
-
-      subgraph CL[" "]
+    subgraph O[OpenShift cluster]
         direction TB
-        K[KubeVirt virtualization metrics]
-        C[Existing cluster Sysdig agent]
-        K --> C
-      end
 
-      subgraph V[Linux virtual machine]
-        direction TB
-        W[Guest OS and application]
-        G[Sysdig Linux agent - installed during lab]
-        W --> G
-      end
+        subgraph ROW[" "]
+            direction LR
+
+            subgraph CL[" "]
+                direction TB
+                K[KubeVirt virtualization metrics]
+                C[Existing cluster Sysdig agent]
+                K --> C
+            end
+
+            subgraph V[Linux virtual machine]
+                direction TB
+                W[Guest OS and application]
+                G[Sysdig Linux agent - installed during lab]
+                W --> G
+            end
+        end
     end
-  end
 
-  C --> M
-  G --> M
+    C --> M[Existing IBM Cloud Monitoring instance]
+    G --> M
 
-  style ROW fill:none,stroke:none
-  style CL fill:none,stroke:none
+    style ROW fill:none,stroke:none
+    style CL fill:none,stroke:none
 ```
 
 The cluster agent remains active throughout the lab. Only the guest agent is installed during the exercise. Cluster-level monitoring can expose VM CPU, memory, virtual network and storage statistics, and some guest filesystem data through QEMU Guest Agent. It does not automatically expose arbitrary guest Linux processes or application business metrics.
