@@ -30,17 +30,17 @@ In this tutorial, you will:
 
 ## Prepare for the lab
 
-1. The tasks in this lab require several additional VMs. Before starting, shut down the existing VMs to ensure that sufficient resources are available in the shared environment.
+1. The tasks in this lab require additional VMs. Before starting, shut down the existing VMs to ensure that sufficient resources are available in the shared environment.
 
 1. Navigate to Virtualization persona in the left-side menu and then click on **VirtualMachines**.
 
-1. The project assigned to VM-"your-name"-1, that is hosting VM workloads, will be listed in the center column tree view.
+1. The project assigned to `VM-"your name"-1`, that is hosting VM workloads, will be listed in the center column tree view.
 
 1. If any VMs are showing a status of Running, highlight the VM in the center tree column, and select the Stop button or option from the Actions dropdown menu.
 
 Now all VMs should be in Stopped state.
 
-![](images/template-image1.png)
+![Stopped](images/image.png)
 
 ---
 
@@ -56,12 +56,15 @@ Templates provided by Red Hat are managed by the OpenShift Virtualization Operat
 2. In the filter field, select **Name** and enter:   `centos9`
 3. Find the template to start from, for example `centos-stream9-server-small`
 
-![Details page of the Red Hat-provided template](images/image-1.png)
+![Details page of the Red Hat-provided template](images/image-2.png)
 
 4. Open the **⋮** menu on its row and choose **Clone**.
+
+![Clone](images/image-4.png)
+
 5. Fill in the dialog:
    - **Template project:** `openshift`
-   - **Display name:** something users will recognize, for example `Centos VM <your name>`
+   - **Display name:** something users will recognize, for example `Centos-Server-"your name"`
    - **Provider:** your team or company name
    - **Clone boot source:** leave unchecked, so the template keeps using the shared, auto-updated boot source
 6. Click **Clone**.
@@ -70,19 +73,19 @@ Templates provided by Red Hat are managed by the OpenShift Virtualization Operat
 
   **Template name**
 
-  `centos-stream9-server-small-<your name>`
+  `centos-server-"your name"`
 
   **Template project**
 
   Select your own project, for example:
 
-  `VM-<your name>-1`
+  `VM-"your name"-1`
 
   Do not select the `openshift` project.
 
   **Template display name**
 
-  `CentOS Stream 9 Database Server <your name>`
+  `Centos Server "your name"`
 
   **Template provider**
 
@@ -92,61 +95,18 @@ Templates provided by Red Hat are managed by the OpenShift Virtualization Operat
 
 > **Note:** OpenShift creates the custom template by cloning the selected Red Hat template into your project
 
-![Clone template window](images/image-3.png)
-
-### Alternative method to Clone a Red Hat template
-
-1. Go to **Virtualization → Templates** and set the project dropdown to **openshift**.
-2. In the filter field, select **Name** and enter:   `centos9`
-3. Find the template to start from, for example `centos-stream9-server-small`
-4. Click the template name:
-
-  `centos-stream9-server-small`
-
-5. Review the template details.
-
-An information message at the top of the page explains that templates provided by Red Hat are not editable. The page provides a **Create a new custom Template** option for creating an editable template based on the selected Red Hat template.
-6. Click **Create a new custom Template**.
-
-7. The **Clone template** window opens.
-8. Enter the following information:
-
-  **Template name**
-
-  `centos-stream9-server-small-<your name>`
-
-  **Template project**
-
-  Select your own project, for example:
-
-  `VM-<your name>-1`
-
-  Do not select the `openshift` project.
-
-  **Template display name**
-
-  `CentOS Stream 9 Database Server "your name"`
-
-  **Template provider**
-
-  `ROVS Tutorial`
-
-9. Click **Clone**.
-
-> **Note:** Although the action on the template details page is called **Create a new custom Template**, OpenShift creates the custom template by cloning the selected Red Hat template into your project. The disabled **Clone** action in the Templates list does not prevent this workflow.
-
-![Clone template window](images/image-3.png)
+![Clone template window](images/image-10.png)
 
 ### Open the custom template
 
-1. Go to **Virtualization → Templates** and set the project dropdown to: `VM-<your name>-1`
-2. Find the template you just created `CentOS Stream 9 Database Server "your name"`
+1. Go to **Virtualization → Templates** and set the project dropdown to: `VM-"your name"-1`
+2. Find the template you just created `Centos-Server-"your name"`
 3. Click the template name to open it.
 4. Verify that the custom template is in your project and that the provider is shown as **ROVS Tutorial**.
 
 The custom template can now be modified without changing the original Red Hat-provided template.
 
-![Details page of the custom template](images/image-7.png)
+![Details page of the custom template](images/image-12.png)
 
 ### Customize the template
 
@@ -166,15 +126,15 @@ The custom template can now be modified without changing the original Red Hat-pr
 - **CPU:** 2 vCPUs
 - **Memory:** 4 GiB
 
+![Custom template CPU and memory settings](images/image-13.png)
+
+![CPU and RAM](images/image-14.png)
+
 3. Save the changes.
-
-![Custom template CPU and memory settings](images/image-8.png)
-
-![CPU and RAM](images/image-9.png)
 
 4. Next, click on the Scripts tab at the top, and in the section called Cloud-init click the Edit button.
 
-![script edit](images/image-17.png)
+![script edit](images/image-15.png)
   
 5. When the Cloud-init dialog opens, click the radio button to Configure in the **Scripts**. Replace the YAML with the following YAML snippet.
 
@@ -192,20 +152,24 @@ userData: |-
   - systemctl start mariadb
 ```
 
+![Script](images/image-16.png)
+
+6. **Save** and **Apply**
+
 ### Remove the operator labels (Optional)
 
 **A cloned template can retain labels indicating that it is managed by the OpenShift Virtualization Operator. Remove the relevant operator-management labels so that the custom template is treated as user-managed rather than operator-managed.**
 You can change the `metadata.labels` from the **details** tab or from the **YAML** tab. We will make the change in the **YAML** tab
 
-6. Open the template's **YAML** tab.
-7. Under `metadata.labels`, delete any of these that are present:
+7. Open the template's **YAML** tab.
+8. Under `metadata.labels`, delete any of these that are present:
    - `app.kubernetes.io/managed-by: ssp-operator`
    - `app.kubernetes.io/part-of`
    - `app.kubernetes.io/version`
    - `app.kubernetes.io/component`
-8. Under `metadata.annotations` , delete `operator-sdk/primary-resource` and `operator-sdk/primary-resource-type`. **(not present in the example)**
-9. Keep `template.kubevirt.io/type: VM`. The console needs it to list the template.
-101. Click the **Save** button, you will see a green Saved prompt, then follow that by clicking the Apply button.
+9. Under `metadata.annotations` , delete `operator-sdk/primary-resource` and `operator-sdk/primary-resource-type`. **(not present in the example)**
+10. Keep `template.kubevirt.io/type: VM`. The console needs it to list the template.
+11. Click the **Save** button, you will see a green Saved prompt, then follow that by clicking the Apply button.
 
 ![Save](images/image-18.png)
 
@@ -216,22 +180,22 @@ You can change the `metadata.labels` from the **details** tab or from the **YAML
 > **Note:** Since OpenShift Virtualization 4.22, VM creation cannot start from the template details page anymore. Start from **Virtualization → VirtualMachines → Create**, and then select **Create from Template** in the creation wizard.
 
 1. In the OpenShift web console, select **Virtualization → VirtualMachines**.
-2. Select your project "VM-<your name>-1.
+2. Select your project "VM-"your name"-1.
 3. Click **Create**.
 
 The VM creation wizard provides different creation methods, including creating a VM with a custom configuration, creating a VM from a template, and cloning an existing VM.
 
-4. **Deployment details:** choose **Create from Template**, enter a VM name, and check that **Location** shows the target project. Click **Next**.
+4. **Deployment details:** choose **Create from Template**, enter a `centos-server-"your name"`, and check that **Location** shows the target project. Click **Next**.
 
-![Create VM](images/image-19.png)
+![Create VM](images/image-20.png)
 
 5. **On the Templates page:** open the **Filter** dropdown and switch to **User templates** (or **All templates**). Keep the project selector on **All projects**. 
 
-![Templates](images/image-22.png)
+![Templates](images/image-21.png)
 
-7. Select your template:  `centos-stream9-server-small-<your name>`
+7. Select your template:  `centos-Server-"your name"`
 
-![Select](images/image-25.png)
+![Select](images/image-27.png)
 
 - Click **Next**.
 
@@ -240,13 +204,13 @@ Verify that the VM has:
 - **CPU:** 2 vCPUs
 - **Memory:** 4 GiB
 
-![Review](images/image-23.png)
+![Review](images/image-30.png)
 
 - Click **Next**
 
 7. **Review and create:** tick **Start this VirtualMachine after creation** (cloned templates create VMs stopped).
 
-![Review](images/image-24.png)
+![Review](images/image-31.png)
 
 click **Create VirtualMachine**
 
@@ -316,7 +280,7 @@ The labels provide a summary of the InstanceType. For `u1.medium`, the labels sh
 - **Memory:** 4 GiB
 - **Vendor:** Red Hat
 
-![Details page for the u1.medium InstanceType](images/image-28.png)
+![Details page for the u1.medium InstanceType](images/image-32.png)
 
 > **Note:** It is normal that the Details page does not show the complete InstanceType configuration in a dedicated CPU and memory section. The YAML definition is the authoritative configuration.
 
@@ -336,7 +300,7 @@ spec:
     guest: 4Gi
 ```
 
-![YAML configuration for the u1.medium InstanceType](images/image-29.png)
+![YAML configuration for the u1.medium InstanceType](images/image-35.png)
 
 ### Key takeaway
 
@@ -349,15 +313,15 @@ The **Details** tab provides a metadata summary, while the **YAML** tab contains
 Now create a second VM, this time using an InstanceType.
 
 1. Select **Virtualization → VirtualMachines**.
-- Select your project: `VM-<your name>-1`
+- Select your project: `VM-"your name"-1`
 - Click **Create**.
 2. Select the option for creating a VM using a **Custom configuration**.
 3. Fill in:
-- Name: `fedora-"yourname"-it1`
+- Name: `fedora-"your name"-type-1`
 - Description: `VM created using instancetype`
-- Location: your project `VM-<your name>-1`
+- Location: your project `VM-"your name"-1`
 
-![VirtualMachines Create menu](images/image-33.png)
+![VirtualMachines Create menu](images/image-36.png)
 
 ### Select the operating system
 
@@ -368,7 +332,7 @@ An InstanceType defines the compute configuration, but the VM still requires a b
 - Guest Operating System; `Other linux`
 - Guest Operating System type: `fedora`
 
-![Operating system selection](images/image-34.png)
+![Operating system selection](images/image-38.png)
 
 2. Click Next
 
@@ -377,9 +341,13 @@ An InstanceType defines the compute configuration, but the VM still requires a b
 3. Choose the boot source 
 
 - Volume Name: `fedora`
-- Namespace: `openshift-virtualization-os-image`
 
-![boot source](images/image-39.png)
+![boot source](images/image-41.png)
+
+> The Storage class column in this screen shows where the existing boot volume currently resides, not the target storage class for the new VM.
+> fedora is a 30 GiB existing boot volume stored on ocs-storagecluster-rbdplugin-snapclass.
+> test is a 50 GiB existing boot volume stored on ocs-storagecluster-ceph-rbd.
+> You are selecting one of those existing volumes as the Boot source for the VM.
 
 4. Click Next
 
@@ -387,7 +355,9 @@ An InstanceType defines the compute configuration, but the VM still requires a b
 
 1. Select: `u1 - medium`
 
-![VM creation with u1.medium selected](images/image-37.png)
+![VM creation with u1.medium selected](images/image-45.png)
+
+1. Click Next
 
 ### Customization
 
@@ -403,8 +373,7 @@ An InstanceType defines the compute configuration, but the VM still requires a b
 
 The **InstanceType controls the compute sizing**, while the remaining VM configuration is defined separately.
 
-![Final VM configuration](images/image-40.png)
-
+![Final VM configuration](images/image-47.png)
 2. Click Create VirtualMachine
 
 

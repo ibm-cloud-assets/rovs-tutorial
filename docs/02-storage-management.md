@@ -30,7 +30,7 @@ Please observe the following graphic for a demonstration of the CSI workflow for
 In this lab, we are going to take a closer look at the storage behind
 the virtual machine we just created `fedora01-"your name"`.
 
-1. Start by clicking on the left menu for Storage → Persistent Volume Claims. Make sure you are in the vm-“your name"-1 namespace, you should see the `fedora01-"your name"` PVC that was created when you created the `fedora01-"your name"` VM in the [VM-Management tutorial](https://ibm-cloud-assets.github.io/rovs-tutorial/docs/vm-management)
+1. Start by clicking on the left menu for Storage → Persistent Volume Claims. Make sure you are in the `vm-“your name"-1` namespace, you should see the `fedora01-"your name"` PVC that was created when you created the `fedora01-"your name"` VM in the [VM-Management tutorial](https://ibm-cloud-assets.github.io/rovs-tutorial/docs/vm-management)
 
     ![PVC](images/image-93.png)
 
@@ -65,7 +65,7 @@ developers can:
 
 ## Creating and Using Snapshots
 
-1. Navigate back to Virtualization persona dropdown, and then click on **VirtualMachines** in the left-side menu. Expand the project vm-“your name"-1 in the center column and highlight the `fedora01-"your name"` virtual machine.
+1. Navigate back to Virtualization persona dropdown, and then click on **VirtualMachines** in the left-side menu. Expand the project `vm-“your name"-1` in the center column and highlight the `fedora01-"your name"` virtual machine.
 
     ![no snapshot](images/image-94.png)
 
